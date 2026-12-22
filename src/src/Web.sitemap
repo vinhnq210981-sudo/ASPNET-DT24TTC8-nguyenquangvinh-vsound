@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0">
+  <siteMapNode url="~/Default.aspx" title="Trang chủ" description="Trang chủ V-Sound">
+    <siteMapNode url="~/Default.aspx?chude=NHV" title="Nhạc Hot Việt" description="" />
+    <siteMapNode url="~/Default.aspx?chude=NVM" title="Nhạc Việt Mới" description="" />
+    <siteMapNode url="~/Default.aspx?chude=NHAM" title="Nhạc Âu Mỹ" description="" />
+    <siteMapNode url="~/Default.aspx?chude=NHHQ" title="Nhạc Hàn Quốc" description="" />
+    <siteMapNode url="~/TimKiem.aspx" title="Tìm kiếm" description="" />
+    <siteMapNode url="~/DangNhap.aspx" title="Đăng nhập / Quản trị" description="" />
+  </siteMapNode>
+</siteMap>
