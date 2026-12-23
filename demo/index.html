@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V-Sound Music - Bản trình diễn (Nguyễn Quang Vinh - 170124942)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#16110f;color:#f4ece4;font-family:'Segoe UI',Arial,sans-serif;padding-bottom:96px}
+a{color:#f2a33a;text-decoration:none}a:hover{text-decoration:underline}
+#wrap{max-width:1180px;margin:0 auto}
+#hd{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #352b26;background:#1b1411}
+.logo{font-size:26px;font-weight:800;color:#f2a33a}.logo span{color:#f4ece4}
+.search{display:flex;gap:6px;flex:1;max-width:420px}.search input{flex:1}
+.usr{font-size:13px;color:#a89b91;text-align:right}
+.marq{background:#f2a33a;color:#1a1209;font-weight:700;padding:5px 0;font-size:14px;overflow:hidden;white-space:nowrap}
+.mq{display:inline-block;padding-left:100%;animation:mq 32s linear infinite}@keyframes mq{to{transform:translateX(-100%)}}
+.demo{background:#2b211c;color:#a89b91;font-size:12px;text-align:center;padding:4px}
+#main{display:flex;gap:16px;padding:16px}
+#left{width:170px;flex:none}#center{flex:1;min-width:0}#right{width:160px;flex:none;text-align:center}
+#left a{display:block;color:#f4ece4;padding:7px 10px;border-radius:8px}#left a:hover,#left a.on{background:#2b211c;color:#f2a33a;text-decoration:none}
+#ft{border-top:1px solid #352b26;padding:16px;color:#a89b91;font-size:13px;text-align:center;background:#1b1411}#ft b{color:#f4ece4}
+input,select,textarea{background:#16110f;color:#f4ece4;border:1px solid #352b26;border-radius:8px;padding:7px 10px;font:inherit}
+button,.btn{background:#f2a33a;color:#1a1209;font-weight:700;border:0;border-radius:8px;padding:7px 16px;cursor:pointer;font:inherit;font-weight:700}
+button.g{background:#2b211c;color:#f4ece4}
+.box{background:#211a17;border:1px solid #352b26;border-radius:12px;padding:14px;margin-bottom:14px}
+.chips a{display:inline-block;border:1px solid #352b26;border-radius:999px;padding:5px 14px;margin:0 6px 8px 0;color:#a89b91;font-size:13px}
+.chips a.on,.chips a:hover{background:#f2a33a;color:#1a1209;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:#211a17;border:1px solid #352b26;border-radius:12px;padding:8px;transition:transform .15s;position:relative}
+.card:hover{transform:translateY(-3px);border-color:#f2a33a}.card img{width:100%;border-radius:8px;display:block;aspect-ratio:1}
+.card .pl{position:absolute;right:14px;top:calc(100% - 70px);width:34px;height:34px;border-radius:50%;background:#f2a33a;color:#1a1209;display:none;place-items:center;cursor:pointer}
+.card:hover .pl{display:grid}
+.tt{font-weight:700;margin-top:6px;cursor:pointer}.ca,.ln{color:#a89b91;font-size:13px}
+.now{display:flex;gap:18px;flex-wrap:wrap;align-items:center}.big{width:190px;height:190px;object-fit:cover;border-radius:14px;box-shadow:0 8px 24px #0008}
+.lyr .on{color:#f2a33a;font-weight:700}.lyr div{padding:3px 0;color:#a89b91}
+table{border-collapse:collapse;width:100%}th{background:#1e3a5f;color:#fff}td,th{padding:6px 10px;border:1px solid #352b26;text-align:left;font-size:14px}
+.row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #352b26}.row img{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.bar{height:10px;border-radius:5px;background:#f2a33a}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#120d0bf5;border-top:1px solid #352b26;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+#bar .mini{display:flex;align-items:center;gap:10px;width:250px;min-width:0}#bar .mini img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+#bar .mini div{min-width:0}#bar .mini b,#bar .mini small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar .ctl{display:flex;align-items:center;gap:8px}#bar .ctl button{width:40px;height:40px;border-radius:50%;padding:0;background:#2b211c;color:#f4ece4;font-size:17px}
+#bar .ctl #pp{background:#f2a33a;color:#1a1209;width:46px;height:46px}
+#bar .sk{flex:1;min-width:170px;display:flex;align-items:center;gap:8px;font-size:12px;color:#a89b91}
+input[type=range]{accent-color:#f2a33a;padding:0;border:0;background:none}#sk{flex:1}#vol{width:90px}
+.err{color:#ff7b6b;font-weight:700}.ok{color:#6bd68a;font-weight:700}
+@media(max-width:800px){#main{flex-direction:column}#left,#right{width:auto}#left{display:flex;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="hd">
+    <a class="logo" href="#/">&#9835; V-Sound <span>Music</span></a>
+    <div class="search"><input id="q" placeholder="Tìm bài hát, ca sĩ..."><button id="bq">Tìm</button></div>
+    <div class="usr">SV: Nguyễn Quang Vinh | MSSV: 170124942 | Lớp: DT24TTC8<br><span id="usr"></span></div>
+  </div>
+  <div class="marq"><span class="mq">&#9835; Chào mừng bạn đến với V-Sound Music - Website nghe nhạc trực tuyến &#9835; Đồ án Chuyên đề ASP.NET - Đề tài 12 - Sinh viên: Nguyễn Quang Vinh - MSSV 170124942 - Lớp DT24TTC8 - Giảng viên hướng dẫn: TS. Đoàn Phước Miền - Trường Đại học Trà Vinh &#9835;</span></div>
+  <div class="demo">Bản trình diễn giao diện chạy trực tiếp trên trình duyệt (không cần máy chủ). Bản ASP.NET Web Forms đầy đủ nằm trong thư mục <b>src</b>.</div>
+  <div id="main">
+    <nav id="left"></nav>
+    <section id="center"></section>
+    <aside id="right"><a id="adl" href="#/"><img id="ad" src="images/ad1.png" alt="Quảng cáo" style="max-width:100%"></a></aside>
+  </div>
+  <div id="ft"><b>Nguyễn Quang Vinh - 170124942 - DT24TTC8</b><br>Đồ án Chuyên đề ASP.NET - Đề tài 12: Xây dựng Website Nghe Nhạc Trực Tuyến V-Sound - Trường Đại học Trà Vinh<br>GVHD: TS. Đoàn Phước Miền &middot; GitHub: <a href="https://github.com/vinhnq210981-sudo/ASPNET-DT24TTC8-nguyenquangvinh-vsound" target="_blank">github.com/vinhnq210981-sudo/ASPNET-DT24TTC8-nguyenquangvinh-vsound</a></div>
+</div>
+<div id="bar">
+  <div class="mini"><img id="pi" src="images/default.jpg" alt=""><div><b id="pt">Chọn một bài hát để nghe</b><small id="pa">V-Sound Music</small></div></div>
+  <div class="ctl"><button id="pv" title="Bài trước">&#9198;</button><button id="pp" title="Phát / Tạm dừng">&#9654;</button><button id="nx" title="Bài sau">&#9197;</button></div>
+  <div class="sk"><span id="t1">0:00</span><input type="range" id="sk" min="0" max="1000" value="0"><span id="t2">0:00</span></div>
+  <div class="sk" style="flex:none">&#128266; <input type="range" id="vol" min="0" max="100" value="80"></div>
+</div>
+<audio id="au" preload="auto"></audio>
+<script>
+var $=function(s){return document.querySelector(s)};
+function E(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function LS(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+var CD=[['NHV','Nhạc Hot Việt'],['NVM','Nhạc Việt Mới'],['NHAM','Nhạc Âu Mỹ'],['NHHQ','Nhạc Hàn Quốc']];
+var LY={NHV:['Nắng lên trên phố, ta cùng bước đi','Nhịp tim rộn ràng theo từng giai điệu','Ngày mới bắt đầu, nụ cười ở đây','Hát lên thật to, đừng ngại ngần gì','Thành phố thức dậy, tay trong tay nhau','Cùng nhau tận hưởng khoảnh khắc này'],
+NVM:['Con đường quen thuộc, chiều buông nhẹ nhàng','Gió mang kỷ niệm về trên vai áo','Ta ngồi lặng im nghe tim thổn thức','Giai điệu êm đềm cho đêm dài thêm','Mai này dù xa vẫn nhớ nơi đây','Bình yên là khi có người bên cạnh'],
+NHAM:['City lights are calling, we drive all night','Windows rolled down, the radio is loud','Hold on to the moment, never let it go','We are chasing the sunset, feeling alive','Golden skies above and the road ahead','Sing it together, one more time'],
+NHHQ:['Dưới ánh sao đêm, ta khiêu vũ cùng nhau','Mưa hoa anh đào rơi trên bờ sông','Nhịp chân hòa theo từng tiếng trống','Đêm nay thật dài, đừng vội chia tay','Ngôi sao dẫn lối đến nơi bình minh','Cùng cất tiếng hát giữa trời đêm']};
+var SEED=[[1,'Nắng Trên Phố','V-Sound Band','NHV',1520],[2,'Nhịp Tim Sài Gòn','Sao Đêm','NHV',1380],[3,'Mùa Hè Rực Rỡ','Gió Lofi','NHV',1275],[4,'Lối Về Quen','Mây Trắng','NVM',1190],[5,'Hoa Giấy Bay','Lam Giang','NVM',1105],[6,'Đêm Không Ngủ','Tia Nắng','NVM',980],[7,'Neon Highway','Neon Waves','NHAM',2100],[8,'Blue Harbor','Harbor Lights','NHAM',1840],[9,'Golden Hour','Daydream Club','NHAM',1620],[10,'Han River Night','Seoul Echo','NHHQ',1750],[11,'Cherry Rain','Moon Bloom','NHHQ',1560],[12,'Starlight Step','K-Wave Demo','NHHQ',1430]];
+function seed(){return SEED.map(function(r){return{id:r[0],t:r[1],a:r[2],cd:r[3],p:r[4],img:'images/c'+r[0]+'.jpg',src:'music/'+r[0]+'.mp3',ly:LY[r[3]].join('\n')}})}
+var songs=LS('vsd_songs')||seed(),user=LS('vsd_user'),cur=null,page=0,editId=null,adIdx=0;
+var au=$('#au');au.volume=.8;
+function save(){LS('vsd_songs',songs)}
+function byId(i){for(var k=0;k<songs.length;k++)if(songs[k].id==i)return songs[k];return null}
+function cdName(c){for(var k=0;k<CD.length;k++)if(CD[k][0]==c)return CD[k][1];return c}
+function fmt(s){if(!isFinite(s))return'0:00';var m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+(x<10?'0':'')+x}
+function sorted(){return songs.slice().sort(function(a,b){return b.id-a.id})}
+function card(s){return'<div class="card"><img src="'+E(s.img)+'" onerror="this.src=\'images/default.jpg\'" alt="" onclick="go(\'#/nghe/'+s.id+'\')" style="cursor:pointer"><span class="pl" onclick="go(\'#/nghe/'+s.id+'\')">&#9654;</span><div class="tt" onclick="go(\'#/nghe/'+s.id+'\')">'+E(s.t)+'</div><div class="ca">'+E(s.a)+'</div><div class="ln">&#9835; '+s.p+' lượt nghe</div></div>'}
+function go(h){if(location.hash==h)route();else location.hash=h}
+function menu(r){var m=[['#/','Trang chủ']].concat(CD.map(function(c){return['#/cd/'+c[0],c[1]]}),[['#/tim','Tìm kiếm'],['#/gioithieu','Giới thiệu'],[user&&user.auth?'#/admin':'#/dangnhap',user?(user.auth?'Quản trị':'Tài khoản'):'Đăng nhập']]);
+  $('#left').innerHTML=m.map(function(x){return'<a href="'+x[0]+'" class="'+(r==x[0]?'on':'')+'">'+x[1]+'</a>'}).join('');
+  $('#usr').innerHTML=user?('Xin chào, '+E(user.name)+' | <a href="#/" onclick="logout()">Đăng xuất</a>'):'Khách | <a href="#/dangnhap">Đăng nhập</a>'}
+function route(){var h=location.hash||'#/',p=h.split('/'),c=$('#center');menu(h);window.scrollTo(0,0);
+  if(h=='#/'||h=='#')c.innerHTML=home('');
+  else if(p[1]=='cd')c.innerHTML=home(p[2]);
+  else if(p[1]=='nghe')nghe(p[2]);
+  else if(p[1]=='tim')tim(decodeURIComponent(p.slice(2).join('/')));
+  else if(p[1]=='dangnhap')dangnhap();
+  else if(p[1]=='gioithieu')gioithieu();
+  else if(p[1]=='admin')admin();
+  else c.innerHTML=home('')}
+function home(cd){var l=sorted().filter(function(s){return!cd||s.cd==cd});
+  return'<h2>'+(cd?'Chủ đề: '+E(cdName(cd)):'Bài hát mới nhất')+'</h2><div class="chips"><a href="#/" class="'+(!cd?'on':'')+'">Tất cả</a>'+CD.map(function(c){return'<a href="#/cd/'+c[0]+'" class="'+(cd==c[0]?'on':'')+'">'+c[1]+'</a>'}).join('')+'</div><div class="grid">'+l.map(card).join('')+'</div>'+(l.length?'':'<p>Không có bài hát.</p>')}
+function nghe(id){var s=byId(id),c=$('#center');if(!s){c.innerHTML='<p class="err">Không tìm thấy bài hát.</p>';return}
+  if(!cur||cur.id!=s.id)playSong(s.id);
+  var sug=sorted().filter(function(x){return x.id!=s.id}).sort(function(a,b){return(b.cd==s.cd)-(a.cd==s.cd)||b.p-a.p}).slice(0,6);
+  c.innerHTML='<div class="box now"><img class="big" src="'+E(s.img)+'" onerror="this.src=\'images/default.jpg\'"><div><div style="color:#f2a33a">ĐANG PHÁT</div><h2 style="margin:4px 0">'+E(s.t)+'</h2><div>Ca sĩ: <b>'+E(s.a)+'</b></div><div>Chủ đề: '+E(cdName(s.cd))+'</div><div>Lượt nghe: <b id="lp">'+s.p+'</b></div></div></div>'+
+  '<div class="box lyr"><h3 style="margin-top:0">Lời bài hát</h3><div id="lyr">'+(s.ly?s.ly.split('\n').map(function(x,i){return'<div data-i="'+i+'">'+E(x)+'</div>'}).join(''):'<i>Chưa có lời bài hát.</i>')+'</div></div>'+
+  '<div class="box"><h3 style="margin-top:0">Phát tiếp theo - Gợi ý cho bạn</h3>'+sug.map(function(x){return'<div class="row"><img src="'+E(x.img)+'" onerror="this.src=\'images/default.jpg\'"><div style="flex:1"><a href="#/nghe/'+x.id+'"><b>'+E(x.t)+'</b></a><br><span class="ca">'+E(x.a)+' &middot; '+x.p+' lượt nghe</span></div><a class="btn" href="#/nghe/'+x.id+'">&#9654; Phát</a></div>'}).join('')+'</div>'}
+function tim(q){var c=$('#center');
+  c.innerHTML='<h2>Tìm kiếm bài hát / ca sĩ</h2><input id="tq" style="width:280px" value="'+E(q)+'"> <button onclick="go(\'#/tim/\'+encodeURIComponent($(\'#tq\').value))">Tìm kiếm</button><p id="tk"></p><div id="tr"></div>';
+  if(q.trim()){var k=norm(q),r=sorted().filter(function(s){return norm(s.t).indexOf(k)>=0||norm(s.a).indexOf(k)>=0}).sort(function(a,b){return b.p-a.p});
+    $('#tk').textContent='Tìm thấy '+r.length+' kết quả.';
+    $('#tr').innerHTML='<table><tr><th>Tên bài hát</th><th>Ca sĩ</th><th>Chủ đề</th><th>Lượt nghe</th><th>Phát</th></tr>'+r.map(function(s){return'<tr><td><a href="#/nghe/'+s.id+'">'+E(s.t)+'</a></td><td>'+E(s.a)+'</td><td>'+E(cdName(s.cd))+'</td><td>'+s.p+'</td><td><a href="#/nghe/'+s.id+'">&#9654; Nghe</a></td></tr>'}).join('')+'</table>'}
+  var t=$('#tq');t.onkeydown=function(e){if(e.keyCode==13)go('#/tim/'+encodeURIComponent(t.value))}}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d')}
+function dangnhap(){$('#center').innerHTML='<h2>Đăng nhập</h2><div class="box"><table style="width:auto"><tr><td>Tên đăng nhập</td><td><input id="lu" value="'+E(LS('vsd_remember')||'')+'"></td></tr><tr><td>Mật khẩu</td><td><input id="lp2" type="password"></td></tr><tr><td></td><td><label><input type="checkbox" id="lr" '+(LS('vsd_remember')?'checked':'')+' style="width:auto"> Ghi nhớ tên đăng nhập</label></td></tr><tr><td></td><td><button onclick="login()">Đăng nhập</button><div id="le" class="err"></div></td></tr></table><p style="color:#a89b91">Tài khoản mẫu: <b>admin / 123456</b> (quản trị) và <b>user01 / 123456</b> (người dùng).</p></div>'}
+function login(){var u=$('#lu').value.trim(),p=$('#lp2').value,ok=(u=='admin'&&p=='123456')||(u=='user01'&&p=='123456');
+  if(!ok){$('#le').textContent='Sai tên đăng nhập hoặc mật khẩu!';return}
+  user={name:u,auth:u=='admin'?1:0};LS('vsd_user',user);LS('vsd_remember',$('#lr').checked?u:null);go(user.auth?'#/admin':'#/')}
+function logout(){user=null;LS('vsd_user',null);setTimeout(route,0)}
+function gioithieu(){$('#center').innerHTML='<h2>Giới thiệu đồ án</h2><div class="box"><table style="width:auto"><tr><th colspan="2">THÔNG TIN SINH VIÊN</th></tr><tr><td>Họ và tên</td><td><b>Nguyễn Quang Vinh</b></td></tr><tr><td>MSSV</td><td><b>170124942</b></td></tr><tr><td>Lớp</td><td><b>DT24TTC8</b></td></tr><tr><td>Giảng viên hướng dẫn</td><td>TS. Đoàn Phước Miền</td></tr><tr><td>Trường</td><td>Đại học Trà Vinh - Trường Kỹ thuật và Công nghệ</td></tr><tr><td>Học phần</td><td>Chuyên đề ASP.NET - Đề tài số 12</td></tr><tr><td>GitHub</td><td><a target="_blank" href="https://github.com/vinhnq210981-sudo/ASPNET-DT24TTC8-nguyenquangvinh-vsound">github.com/vinhnq210981-sudo/ASPNET-DT24TTC8-nguyenquangvinh-vsound</a></td></tr></table></div><div class="box"><h3 style="margin-top:0">Về V-Sound Music</h3><p>Website nghe nhạc trực tuyến xây dựng bằng <b>ASP.NET Web Forms (.NET Framework 4.8), C#, ADO.NET</b> và <b>SQL Server</b>, CSDL VSoundDB gồm 4 bảng: tblChuDe, tblCaSi, tblBaiHat, tblUser.</p><ul><li>MasterPage 5 vùng, Menu + Web.sitemap, AdRotator, DataList, GridView.</li><li>QueryString (lọc chủ đề), Cookies (ghi nhớ đăng nhập), Session (phân quyền).</li><li>Trình phát HTML5 Audio, tự tăng lượt nghe; trang quản trị CRUD, upload MP3, thống kê Top 5.</li></ul><p style="color:#a89b91">Trang này là bản trình diễn giao diện chạy offline với cùng dữ liệu mẫu. 12 bản nhạc là nhạc điện tử tự tổng hợp (demo, không có bản quyền).</p></div>'}
+function admin(){var c=$('#center');if(!user||!user.auth){location.hash='#/dangnhap';return}
+  var tp=0,as={};songs.forEach(function(s){tp+=s.p;as[s.a]=1});var top=songs.slice().sort(function(a,b){return b.p-a.p}).slice(0,5),mx=top.length?top[0].p:1;
+  var l=sorted(),per=6,pc=Math.max(1,Math.ceil(l.length/per));if(page>=pc)page=pc-1;var pg=l.slice(page*per,page*per+per);
+  var h='<h2>QUẢN TRỊ HỆ THỐNG - QUẢN LÝ BÀI HÁT</h2><div class="box"><h3 style="margin-top:0">1. Báo cáo thống kê</h3>Tổng số bài hát: <b>'+songs.length+'</b> | Tổng lượt nghe: <b>'+tp+'</b> | Tổng số ca sĩ: <b>'+Object.keys(as).length+'</b><p><b>Top 5 bài hát được nghe nhiều nhất:</b></p><table><tr><th>Tên bài hát</th><th>Ca sĩ</th><th>Chủ đề</th><th>Lượt nghe</th><th style="width:30%"></th></tr>'+top.map(function(s){return'<tr><td>'+E(s.t)+'</td><td>'+E(s.a)+'</td><td>'+E(cdName(s.cd))+'</td><td>'+s.p+'</td><td><div class="bar" style="width:'+(s.p/mx*100)+'%"></div></td></tr>'}).join('')+'</table></div>';
+  h+='<div class="box"><h3 style="margin-top:0">2. Thêm bài hát mới</h3><table style="width:auto"><tr><td>Tên bài hát (*)</td><td><input id="nt" style="width:300px"></td></tr><tr><td>Ca sĩ (*)</td><td><input id="na" style="width:300px"></td></tr><tr><td>Chủ đề</td><td><select id="nc">'+CD.map(function(x){return'<option value="'+x[0]+'">'+x[1]+'</option>'}).join('')+'</select></td></tr><tr><td>Link MP3 trực tuyến</td><td><input id="nl" style="width:300px" placeholder="https://.../bai-hat.mp3"></td></tr><tr><td>Hoặc chọn file nhạc</td><td><input type="file" id="nf" accept="audio/*"> <small>(.mp3 .wav .ogg, tối đa 20MB, chỉ nghe được trong phiên này)</small></td></tr><tr><td>Lời bài hát</td><td><textarea id="nly" rows="3" style="width:300px"></textarea></td></tr><tr><td></td><td><button onclick="addSong()">Thêm bài hát</button> <span id="nm"></span></td></tr></table></div>';
+  h+='<h3>3. Danh sách bài hát (Sửa / Xóa / Phân trang)</h3><table><tr><th>Mã</th><th>Tên bài hát</th><th>Ca sĩ</th><th>Chủ đề</th><th>Lượt nghe</th><th>Nguồn nhạc</th><th>Thao tác</th></tr>'+pg.map(function(s){
+    if(editId==s.id)return'<tr><td>'+s.id+'</td><td><input id="et" value="'+E(s.t)+'"></td><td>'+E(s.a)+'</td><td>'+E(cdName(s.cd))+'</td><td>'+s.p+'</td><td><input id="es" value="'+E(s.src)+'"></td><td><button onclick="saveEdit('+s.id+')">Lưu</button> <button class="g" onclick="editId=null;route()">Hủy</button></td></tr>';
+    return'<tr><td>'+s.id+'</td><td>'+E(s.t)+'</td><td>'+E(s.a)+'</td><td>'+E(cdName(s.cd))+'</td><td>'+s.p+'</td><td style="max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+E(s.src)+'</td><td><a href="#/nghe/'+s.id+'">&#9654;</a> <button class="g" onclick="editId='+s.id+';route()">Sửa</button> <button class="g" onclick="delSong('+s.id+')">Xóa</button></td></tr>'}).join('')+'</table><p style="text-align:center">';
+  for(var i=0;i<pc;i++)h+=(i==page?'<b>'+(i+1)+'</b> ':'<a href="#/admin" onclick="page='+i+';route();return false">'+(i+1)+'</a> ');
+  h+='</p><button class="g" onclick="resetData()">Khôi phục dữ liệu mẫu</button>';c.innerHTML=h}
+function addSong(){var t=$('#nt').value.trim(),a=$('#na').value.trim(),l=$('#nl').value.trim(),f=$('#nf').files[0],m=$('#nm');
+  if(!t||!a){m.className='err';m.textContent='Nhập tên bài hát và ca sĩ!';return}
+  var src;if(f){if(!/\.(mp3|wav|ogg)$/i.test(f.name)){m.className='err';m.textContent='Chỉ nhận .mp3, .wav, .ogg!';return}if(f.size>20*1024*1024){m.className='err';m.textContent='File phải nhỏ hơn hoặc bằng 20MB!';return}src=URL.createObjectURL(f)}
+  else if(/^https?:\/\//.test(l))src=l;else{m.className='err';m.textContent='Nhập link MP3 (http/https) hoặc chọn file nhạc!';return}
+  var id=songs.reduce(function(x,s){return Math.max(x,s.id)},0)+1;
+  songs.push({id:id,t:t,a:a,cd:$('#nc').value,p:0,img:'images/default.jpg',src:src,ly:$('#nly').value});save();page=0;route();$('#nm').className='ok';$('#nm').textContent='Thêm bài hát thành công!'}
+function saveEdit(id){var s=byId(id),t=$('#et').value.trim(),u=$('#es').value.trim();if(!t||!u)return;s.t=t;s.src=u;editId=null;save();route()}
+function delSong(id){if(!confirm('Xóa bài hát này?'))return;songs=songs.filter(function(s){return s.id!=id});if(cur&&cur.id==id){au.pause();cur=null}save();route()}
+function resetData(){songs=seed();save();cur=null;au.pause();route()}
+/* ---- Trình phát ---- */
+function playSong(id){var s=byId(id);if(!s)return;cur=s;s.p++;save();au.src=s.src;
+  $('#pt').textContent=s.t;$('#pa').textContent=s.a+' - '+s.p+' lượt nghe';$('#pi').src=s.img;
+  var pr=au.play();if(pr&&pr.catch)pr.catch(function(){ui()});ui()}
+function ui(){$('#pp').innerHTML=au.paused?'&#9654;':'&#10074;&#10074;'}
+function step(d){if(!songs.length)return;var l=sorted(),i=cur?l.findIndex(function(s){return s.id==cur.id}):-1;var n=l[(i+d+l.length)%l.length];go('#/nghe/'+n.id);if(!cur||cur.id!=n.id)playSong(n.id)}
+$('#pp').onclick=function(){if(!cur){var l=sorted();if(l.length)go('#/nghe/'+l[0].id);return}if(au.paused)au.play();else au.pause()};
+$('#pv').onclick=function(){step(-1)};$('#nx').onclick=function(){step(1)};
+au.addEventListener('play',ui);au.addEventListener('pause',ui);
+au.addEventListener('loadedmetadata',function(){$('#t2').textContent=fmt(au.duration)});
+au.addEventListener('timeupdate',function(){if(au.duration)$('#sk').value=Math.round(au.currentTime/au.duration*1000);$('#t1').textContent=fmt(au.currentTime);
+  var ly=document.querySelectorAll('#lyr div[data-i]');if(ly.length&&au.duration){var k=Math.min(ly.length-1,Math.floor(au.currentTime/au.duration*ly.length));for(var i=0;i<ly.length;i++)ly[i].className=i==k?'on':''}});
+au.addEventListener('ended',function(){step(1)});
+au.addEventListener('error',function(){if(cur)$('#pa').textContent='Không tải được file nhạc (kiểm tra thư mục music)'});
+$('#sk').oninput=function(){if(au.duration)au.currentTime=this.value/1000*au.duration};
+$('#vol').oninput=function(){au.volume=this.value/100};
+$('#bq').onclick=function(){go('#/tim/'+encodeURIComponent($('#q').value))};
+$('#q').onkeydown=function(e){if(e.keyCode==13)go('#/tim/'+encodeURIComponent(this.value))};
+setInterval(function(){adIdx=1-adIdx;$('#ad').src='images/ad'+(adIdx+1)+'.png'},5000);
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
