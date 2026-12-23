@@ -7,7 +7,7 @@
 - **MSSV:** 170124942
 - **Số điện thoại:** 0932793078
 - **Email:** vinhnq210981@tvu-onschool.edu.vn
-- **Giảng viên hướng dẫn:** (Collaborator: `antonio86doan@gmail.com`)
+- **Giảng viên hướng dẫn:** TS. Đoàn Phước Miền (Collaborator: `antonio86doan@gmail.com`)
 
 ### Mô tả đồ án
 Website nghe nhạc trực tuyến **V-Sound** được xây dựng trên nền tảng **ASP.NET Web Forms (C#)** kết hợp hệ quản trị cơ sở dữ liệu **SQL Server** thông qua **ADO.NET**. Hệ thống cho phép người dùng nghe nhạc trực tuyến theo chủ đề/album/ca sĩ, tìm kiếm tương đối, đăng ký/đăng nhập thành viên và cung cấp trang quản trị (Admin) để thêm, xóa, sửa bài hát, upload file MP3/ảnh bìa và thống kê lượt nghe.
