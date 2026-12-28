@@ -95,8 +95,17 @@
         .main-content {
             flex: 1;
         }
+        .main-content a {
+            color: #f5a642;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .main-content a:hover {
+            text-decoration: underline;
+        }
+        /* Cột quảng cáo bên phải */
         .sidebar-right {
-            width: 210px;
+            width: 200px;
             flex-shrink: 0;
         }
         .ad-box {
@@ -110,6 +119,28 @@
             width: 100%;
             height: auto;
             display: block;
+        }
+        /* Footer giống bản demo */
+        .site-footer {
+            max-width: 1280px;
+            margin: 30px auto 20px auto;
+            padding: 18px 16px;
+            text-align: center;
+            background-color: #1a1510;
+            border-top: 1px solid #3d352e;
+            color: #d6cfc7;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        .site-footer strong {
+            color: #ffffff;
+        }
+        .site-footer a {
+            color: #f5a642;
+            text-decoration: none;
+        }
+        .site-footer a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -133,11 +164,11 @@
         <!-- Dòng chữ chạy -->
         <div class="marquee-bar">
             <marquee scrollamount="5">
-                Sinh viên thực hiện: Nguyễn Quang Vinh - MSSV: 170124942 - Lớp DT24TTC8 - Giảng viên hướng dẫn: TS. Đoàn Phước Miền - Trường Đại học Trà Vinh ♫
+                ♫ Chào mừng bạn đến với V-Sound Music - Website nghe nhạc trực tuyến ♫ Đồ án Chuyên đề ASP.NET - Đề tài 12 - Sinh viên thực hiện: Nguyễn Quang Vinh - MSSV: 170124942 - Lớp DT24TTC8 - GVHD: TS. Đoàn Phước Miền - Trường Đại học Trà Vinh ♫
             </marquee>
         </div>
 
-        <!-- Nội dung chính -->
+        <!-- Nội dung chính 3 cột -->
         <div class="container">
             <div class="sidebar-left">
                 <asp:TreeView ID="tvMenu" runat="server" DataSourceID="SiteMapDataSource1" ShowLines="false"></asp:TreeView>
@@ -154,6 +185,13 @@
                     <asp:AdRotator ID="AdRotator1" runat="server" AdvertisementFile="~/QuangCao.xml" Target="_blank" />
                 </div>
             </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="site-footer">
+            <strong>Nguyễn Quang Vinh - 170124942 - DT24TTC8</strong><br />
+            Đồ án Chuyên đề ASP.NET - Đề tài 12: Xây dựng Website Nghe Nhạc Trực Tuyến V-Sound - Trường Đại học Trà Vinh<br />
+            GVHD: TS. Đoàn Phước Miền · GitHub: <a href="https://github.com/vinhnq210981-sudo/ASPNET-DT24TTC8-nguyenquangvinh-vsound" target="_blank">github.com/vinhnq210981-sudo/ASPNET-DT24TTC8-nguyenquangvinh-vsound</a>
         </div>
     </form>
 </body>
