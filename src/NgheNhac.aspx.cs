@@ -70,7 +70,7 @@ public partial class NgheNhac : System.Web.UI.Page
                         imgBia.ImageUrl = dr["HinhAnh"] != DBNull.Value ? dr["HinhAnh"].ToString() : "";
 
                         string linkMp3 = Server.HtmlEncode(dr["DuongDanMP3"].ToString());
-                        litAudioPlayer.Text = "<audio controls preload='metadata'><source src='" + linkMp3 + "' type='audio/mpeg'>Trình duyệt của bạn không hỗ trợ phát nhạc HTML5.</audio>";
+                        litAudioPlayer.Text = "<audio controls preload='metadata'><source src='" + linkMp3 + "' type='audio/mpeg'>Trình duyệt không hỗ trợ phát nhạc HTML5.</audio>";
                     }
                     else
                     {
