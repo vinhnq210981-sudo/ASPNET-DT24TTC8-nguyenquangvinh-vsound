@@ -1,197 +1,97 @@
 <%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
 
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi">
 <head runat="server">
     <meta charset="utf-8" />
-    <title>V-Sound Music</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>V-Sound Music - Nguyễn Quang Vinh (170124942)</title>
     <style>
-        body {
-            margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #120f0c;
-            color: #ffffff;
-        }
-        /* Header */
-        .header-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 12px 24px;
-            background-color: #1a1510;
-        }
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #ffffff;
-            text-decoration: none;
-        }
-        .logo span { color: #f5a642; }
-        .search-box {
-            display: flex;
-            gap: 8px;
-        }
-        .search-input {
-            width: 300px;
-            padding: 8px 14px;
-            border-radius: 20px;
-            border: 1px solid #3d352e;
-            background-color: #1f1a14;
-            color: #fff;
-            outline: none;
-        }
-        .search-btn {
-            padding: 8px 18px;
-            border-radius: 10px;
-            border: none;
-            background-color: #f5a642;
-            color: #120f0c;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .student-info {
-            text-align: right;
-            font-size: 13px;
-            color: #d6cfc7;
-            line-height: 1.5;
-        }
-        .student-info a {
-            color: #f5a642;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        /* Marquee vàng cam */
-        .marquee-bar {
-            background-color: #f5a642;
-            color: #120f0c;
-            font-weight: bold;
-            font-size: 13px;
-            padding: 6px 0;
-        }
-        /* Bố cục 3 cột */
-        .container {
-            display: flex;
-            max-width: 1280px;
-            margin: 20px auto;
-            padding: 0 16px;
-            gap: 20px;
-        }
-        .sidebar-left {
-            width: 200px;
-            flex-shrink: 0;
-        }
-        .sidebar-left a {
-            display: block;
-            padding: 10px 14px;
-            color: #e6dfd8;
-            text-decoration: none;
-            border-radius: 6px;
-            margin-bottom: 4px;
-        }
-        .sidebar-left a:hover {
-            background-color: #2b2218;
-            color: #f5a642;
-        }
-        .main-content {
-            flex: 1;
-        }
-        .main-content a {
-            color: #f5a642;
-            text-decoration: none;
-            font-weight: bold;
-        }
-        .main-content a:hover {
-            text-decoration: underline;
-        }
-        /* Cột quảng cáo bên phải */
-        .sidebar-right {
-            width: 200px;
-            flex-shrink: 0;
-        }
-        .ad-box {
-            border: 2px solid #f5a642;
-            border-radius: 6px;
-            overflow: hidden;
-            background-color: #1a1510;
-            text-align: center;
-        }
-        .ad-box img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        /* Footer giống bản demo */
-        .site-footer {
-            max-width: 1280px;
-            margin: 30px auto 20px auto;
-            padding: 18px 16px;
-            text-align: center;
-            background-color: #1a1510;
-            border-top: 1px solid #3d352e;
-            color: #d6cfc7;
-            font-size: 13px;
-            line-height: 1.7;
-        }
-        .site-footer strong {
-            color: #ffffff;
-        }
-        .site-footer a {
-            color: #f5a642;
-            text-decoration: none;
-        }
-        .site-footer a:hover {
-            text-decoration: underline;
-        }
+        *{box-sizing:border-box}
+        body{margin:0;background:#16110f;color:#f4ece4;font-family:'Segoe UI',Arial,sans-serif}
+        a{color:#f2a33a;text-decoration:none}
+        a:hover{text-decoration:underline}
+        #wrap{max-width:1180px;margin:0 auto}
+        #hd{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #352b26;background:#1b1411}
+        .logo{font-size:26px;font-weight:800;color:#f2a33a}
+        .logo span{color:#f4ece4}
+        .search{display:flex;gap:6px;flex:1;max-width:420px}
+        .search input[type=text]{flex:1;background:#16110f;color:#f4ece4;border:1px solid #352b26;border-radius:8px;padding:7px 10px;font:inherit}
+        .btn{background:#f2a33a;color:#1a1209;font-weight:700;border:0;border-radius:8px;padding:7px 16px;cursor:pointer;font:inherit}
+        .usr{font-size:13px;color:#a89b91;text-align:right;line-height:1.5}
+        .marq{background:#f2a33a;color:#1a1209;font-weight:700;padding:5px 0;font-size:14px}
+        #main{display:flex;gap:16px;padding:16px}
+        #left{width:190px;flex:none}
+        #center{flex:1;min-width:0}
+        #right{width:170px;flex:none;text-align:center}
+        #left a{display:block;color:#f4ece4;padding:7px 10px;border-radius:8px}
+        #left a:hover{background:#2b211c;color:#f2a33a;text-decoration:none}
+        .ad-box{border:1px solid #f2a33a;border-radius:8px;overflow:hidden;background:#1b1411}
+        .ad-box img{width:100%;height:auto;display:block}
+        .box{background:#211a17;border:1px solid #352b26;border-radius:12px;padding:14px;margin-bottom:14px}
+        .card{background:#211a17;border:1px solid #352b26;border-radius:12px;padding:10px;width:100%}
+        .card img{width:100%;border-radius:8px;display:block;aspect-ratio:1/1;object-fit:cover}
+        .tt{font-weight:700;margin-top:8px;display:block;color:#f2a33a}
+        .ca,.ln{color:#a89b91;font-size:13px}
+        .chips a{display:inline-block;border:1px solid #352b26;border-radius:999px;padding:5px 14px;margin:0 6px 8px 0;color:#a89b91;font-size:13px}
+        .chips a:hover{background:#f2a33a;color:#1a1209;text-decoration:none}
+        #ft{border-top:1px solid #352b26;padding:16px;color:#a89b91;font-size:13px;text-align:center;background:#1b1411;line-height:1.7}
+        #ft b{color:#f4ece4}
+        input[type=text],input[type=password],select,textarea{background:#16110f;color:#f4ece4;border:1px solid #352b26;border-radius:8px;padding:7px 10px;font:inherit}
     </style>
 </head>
 <body>
     <form id="form1" runat="server">
-        <!-- Header -->
-        <div class="header-top">
-            <a href="~/Default.aspx" runat="server" class="logo">♫ <span>V-Sound</span> Music</a>
-
-            <div class="search-box">
-                <asp:TextBox ID="txtTimNhanh" runat="server" CssClass="search-input" placeholder="Tìm bài hát, ca sĩ..."></asp:TextBox>
-                <asp:Button ID="btnTimNhanh" runat="server" Text="Tìm" CssClass="search-btn" PostBackUrl="~/TimKiem.aspx" />
-            </div>
-
-            <div class="student-info">
-                SV: Nguyễn Quang Vinh | MSSV: 170124942 | Lớp: DT24TTC8<br />
-                Xin chào, admin | <a href="~/Default.aspx" runat="server">Đăng xuất</a>
-            </div>
-        </div>
-
-        <!-- Dòng chữ chạy -->
-        <div class="marquee-bar">
-            <marquee scrollamount="5">
-                ♫ Chào mừng bạn đến với V-Sound Music - Website nghe nhạc trực tuyến ♫ Đồ án Chuyên đề ASP.NET - Đề tài 12 - Sinh viên thực hiện: Nguyễn Quang Vinh - MSSV: 170124942 - Lớp DT24TTC8 - GVHD: TS. Đoàn Phước Miền - Trường Đại học Trà Vinh ♫
-            </marquee>
-        </div>
-
-        <!-- Nội dung chính 3 cột -->
-        <div class="container">
-            <div class="sidebar-left">
-                <asp:TreeView ID="tvMenu" runat="server" DataSourceID="SiteMapDataSource1" ShowLines="false"></asp:TreeView>
-                <asp:SiteMapDataSource ID="SiteMapDataSource1" runat="server" ShowStartingNode="false" />
-            </div>
-
-            <div class="main-content">
-                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
-                </asp:ContentPlaceHolder>
-            </div>
-
-            <div class="sidebar-right">
-                <div class="ad-box">
-                    <asp:AdRotator ID="AdRotator1" runat="server" AdvertisementFile="~/QuangCao.xml" Target="_blank" />
+        <div id="wrap">
+            <div id="hd">
+                <a class="logo" href="~/Default.aspx" runat="server">&#9835; V-Sound <span>Music</span></a>
+                <div class="search">
+                    <asp:TextBox ID="txtTimNhanh" runat="server" placeholder="Tìm bài hát, ca sĩ..."></asp:TextBox>
+                    <asp:Button ID="btnTimNhanh" runat="server" Text="Tìm" CssClass="btn" OnClick="btnTimNhanh_Click" />
+                </div>
+                <div class="usr">
+                    SV: Nguyễn Quang Vinh | MSSV: 170124942 | Lớp: DT24TTC8<br />
+                    <asp:Label ID="lblUser" runat="server" Text="Khách"></asp:Label> |
+                    <asp:LinkButton ID="lnkAuth" runat="server" OnClick="lnkAuth_Click">Đăng nhập</asp:LinkButton>
                 </div>
             </div>
-        </div>
 
-        <!-- Footer -->
-        <div class="site-footer">
-            <strong>Nguyễn Quang Vinh - 170124942 - DT24TTC8</strong><br />
-            Đồ án Chuyên đề ASP.NET - Đề tài 12: Xây dựng Website Nghe Nhạc Trực Tuyến V-Sound - Trường Đại học Trà Vinh<br />
-            GVHD: TS. Đoàn Phước Miền · GitHub: <a href="https://github.com/vinhnq210981-sudo/ASPNET-DT24TTC8-nguyenquangvinh-vsound" target="_blank">github.com/vinhnq210981-sudo/ASPNET-DT24TTC8-nguyenquangvinh-vsound</a>
+            <div class="marq">
+                <marquee scrollamount="5">
+                    &#9835; Chào mừng bạn đến với V-Sound Music - Website nghe nhạc trực tuyến &#9835; Đồ án Chuyên đề ASP.NET - Đề tài 12 - Sinh viên: Nguyễn Quang Vinh - MSSV 170124942 - Lớp DT24TTC8 - Giảng viên hướng dẫn: TS. Đoàn Phước Miền - Trường Đại học Trà Vinh &#9835;
+                </marquee>
+            </div>
+
+            <div id="main">
+                <nav id="left">
+                    <asp:TreeView ID="tvMenu" runat="server" DataSourceID="SiteMapDataSource1" ShowLines="false" NodeIndent="10">
+                        <NodeStyle ForeColor="#f4ece4" />
+                        <HoverNodeStyle ForeColor="#f2a33a" />
+                        <SelectedNodeStyle ForeColor="#f2a33a" Font-Bold="true" />
+                    </asp:TreeView>
+                    <asp:SiteMapDataSource ID="SiteMapDataSource1" runat="server" ShowStartingNode="false" />
+                </nav>
+
+                <section id="center">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </section>
+
+                <aside id="right">
+                    <div class="ad-box">
+                        <asp:AdRotator ID="AdRotator1" runat="server" AdvertisementFile="~/QuangCao.xml" Target="_self" />
+                    </div>
+                </aside>
+            </div>
+
+            <div id="ft">
+                <b>Nguyễn Quang Vinh - 170124942 - DT24TTC8</b><br />
+                Đồ án Chuyên đề ASP.NET - Đề tài 12: Xây dựng Website Nghe Nhạc Trực Tuyến V-Sound - Trường Đại học Trà Vinh<br />
+                GVHD: TS. Đoàn Phước Miền &middot; GitHub:
+                <a href="https://github.com/vinhnq210981-sudo/ASPNET-DT24TTC8-nguyenquangvinh-vsound" target="_blank">
+                    github.com/vinhnq210981-sudo/ASPNET-DT24TTC8-nguyenquangvinh-vsound
+                </a>
+            </div>
         </div>
     </form>
 </body>
