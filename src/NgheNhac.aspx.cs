@@ -18,7 +18,7 @@ public partial class NgheNhac : System.Web.UI.Page
             }
             else
             {
-                Response.Redirect("Default.aspx");
+                HienLoi("Đường dẫn bài hát không hợp lệ.");
             }
         }
     }
@@ -53,20 +53,33 @@ public partial class NgheNhac : System.Web.UI.Page
                 {
                     if (dr.Read())
                     {
+                        pnlError.Visible = false;
+                        pnlPlayer.Visible = true;
+
                         lblTenBH.Text = dr["TenBH"].ToString();
                         lblCaSi.Text = dr["CaSi"].ToString();
                         lblChuDe.Text = dr["TenCD"].ToString();
                         lblLuotNghe.Text = dr["LuotNghe"].ToString();
+                        lblNgayDang.Text = "Đang cập nhật";
                         lblLoiBaiHat.Text = dr["LoiBaiHat"].ToString().Replace("\n", "<br/>");
-                        imgAnhBia.ImageUrl = dr["AnhBia"].ToString();
-                        audioPlayer.Src = dr["LinkMp3"].ToString();
+                        imgBia.ImageUrl = dr["AnhBia"].ToString();
+
+                        string linkMp3 = Server.HtmlEncode(dr["LinkMp3"].ToString());
+                        litAudioPlayer.Text = "<audio controls preload='metadata'><source src='" + linkMp3 + "' type='audio/mpeg'>Trình duyệt của bạn không hỗ trợ phát nhạc HTML5.</audio>";
                     }
                     else
                     {
-                        Response.Redirect("Default.aspx");
+                        HienLoi("Không tìm thấy bài hát yêu cầu.");
                     }
                 }
             }
         }
+    }
+
+    private void HienLoi(string thongBao)
+    {
+        pnlPlayer.Visible = false;
+        pnlError.Visible = true;
+        lblError.Text = thongBao;
     }
 }
