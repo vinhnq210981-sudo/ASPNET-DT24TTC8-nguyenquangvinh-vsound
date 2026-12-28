@@ -1,39 +1,53 @@
 using System;
+using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using System.Web.Configuration;
 
 public partial class _Default : System.Web.UI.Page
 {
-    string connStr = WebConfigurationManager.ConnectionStrings["strVSound"].ConnectionString;
-
     protected void Page_Load(object sender, EventArgs e)
     {
         if (!IsPostBack)
         {
-            string maChuDe = Request.QueryString["chude"];
-            LoadBaiHat(maChuDe);
+            string maCD = Request.QueryString["MaCD"];
+            NapDanhSach(maCD);
         }
     }
 
-    private void LoadBaiHat(string maChuDe)
+    private void NapDanhSach(string maCD)
     {
-        using (SqlConnection cnn = new SqlConnection(connStr))
+        string strConn = ConfigurationManager.ConnectionStrings["strVSound"].ConnectionString;
+        using (SqlConnection conn = new SqlConnection(strConn))
         {
-            string sql = @"SELECT b.MaBH, b.TenBH, c.TenCaSi, b.HinhAnh, b.LuotNghe 
-                           FROM tblBaiHat b INNER JOIN tblCaSi c ON b.MaCaSi = c.MaCaSi";
-            if (!string.IsNullOrEmpty(maChuDe))
-                sql += " WHERE b.MaChuDe = @chude";
+            string sql = @"SELECT b.MaBH, b.TenBH, c.TenCS, d.TenCD, b.HinhAnh, b.LuotNghe
+                           FROM tblBaiHat b
+                           INNER JOIN tblCaSi c ON b.MaCS = c.MaCS
+                           INNER JOIN tblChuDe d ON b.MaCD = d.MaCD ";
+            if (!string.IsNullOrEmpty(maCD))
+            {
+                sql += " WHERE b.MaCD = @MaCD ";
+            }
+            sql += " ORDER BY b.MaBH DESC";
 
-            SqlCommand cmd = new SqlCommand(sql, cnn);
-            if (!string.IsNullOrEmpty(maChuDe))
-                cmd.Parameters.Add("@chude", SqlDbType.VarChar).Value = maChuDe;
+            SqlDataAdapter da = new SqlDataAdapter(sql, conn);
+            if (!string.IsNullOrEmpty(maCD))
+            {
+                da.SelectCommand.Parameters.AddWithValue("@MaCD", maCD);
+            }
 
-            SqlDataAdapter da = new SqlDataAdapter(cmd);
-            DataSet ds = new DataSet();
-            da.Fill(ds);
-            dlBaiHat.DataSource = ds;
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            dlBaiHat.DataSource = dt;
             dlBaiHat.DataBind();
+
+            if (!string.IsNullOrEmpty(maCD) && dt.Rows.Count > 0)
+            {
+                lblTieuDe.Text = "Chủ đề: " + dt.Rows[0]["TenCD"].ToString();
+            }
+            else
+            {
+                lblTieuDe.Text = "Bài hát mới nhất";
+            }
         }
     }
 }
