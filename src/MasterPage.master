@@ -24,17 +24,14 @@
         #left{width:190px;flex:none}
         #center{flex:1;min-width:0}
         #right{width:170px;flex:none;text-align:center}
-        #left a{display:block;color:#f4ece4;padding:7px 10px;border-radius:8px}
+        #left a{display:block;color:#f4ece4;padding:7px 12px;border-radius:8px;margin-bottom:2px;text-decoration:none}
         #left a:hover{background:#2b211c;color:#f2a33a;text-decoration:none}
         .ad-box{border:1px solid #f2a33a;border-radius:8px;overflow:hidden;background:#1b1411}
         .ad-box img{width:100%;height:auto;display:block}
         .box{background:#211a17;border:1px solid #352b26;border-radius:12px;padding:14px;margin-bottom:14px}
-        .card{background:#211a17;border:1px solid #352b26;border-radius:12px;padding:10px;width:100%}
-        .card img{width:100%;border-radius:8px;display:block;aspect-ratio:1/1;object-fit:cover}
-        .tt{font-weight:700;margin-top:8px;display:block;color:#f2a33a}
-        .ca,.ln{color:#a89b91;font-size:13px}
-        .chips a{display:inline-block;border:1px solid #352b26;border-radius:999px;padding:5px 14px;margin:0 6px 8px 0;color:#a89b91;font-size:13px}
-        .chips a:hover{background:#f2a33a;color:#1a1209;text-decoration:none}
+        .chips{margin-bottom:14px}
+        .chips a{display:inline-block;border:1px solid #352b26;border-radius:999px;padding:5px 14px;margin:0 6px 8px 0;color:#a89b91;font-size:13px;text-decoration:none}
+        .chips a.on,.chips a:hover{background:#f2a33a;color:#1a1209;font-weight:700;border-color:#f2a33a;text-decoration:none}
         #ft{border-top:1px solid #352b26;padding:16px;color:#a89b91;font-size:13px;text-align:center;background:#1b1411;line-height:1.7}
         #ft b{color:#f4ece4}
         input[type=text],input[type=password],select,textarea{background:#16110f;color:#f4ece4;border:1px solid #352b26;border-radius:8px;padding:7px 10px;font:inherit}
@@ -64,12 +61,12 @@
 
             <div id="main">
                 <nav id="left">
-                    <asp:TreeView ID="tvMenu" runat="server" DataSourceID="SiteMapDataSource1" ShowLines="false" NodeIndent="10">
+                    <asp:TreeView ID="tvMenu" runat="server" DataSourceID="SiteMapDataSource1" ShowLines="false" NodeIndent="0">
                         <NodeStyle ForeColor="#f4ece4" />
                         <HoverNodeStyle ForeColor="#f2a33a" />
                         <SelectedNodeStyle ForeColor="#f2a33a" Font-Bold="true" />
                     </asp:TreeView>
-                    <asp:SiteMapDataSource ID="SiteMapDataSource1" runat="server" ShowStartingNode="false" />
+                    <asp:SiteMapDataSource ID="SiteMapDataSource1" runat="server" ShowStartingNode="true" />
                 </nav>
 
                 <section id="center">
