@@ -1,11 +1,10 @@
 using System;
 using System.Configuration;
+using System.Data;
 using System.Data.SqlClient;
 
 public partial class NgheNhac : System.Web.UI.Page
 {
-    string strConn = ConfigurationManager.ConnectionStrings["strVSound"].ConnectionString;
-
     protected void Page_Load(object sender, EventArgs e)
     {
         if (!IsPostBack)
@@ -13,78 +12,66 @@ public partial class NgheNhac : System.Web.UI.Page
             int maBH;
             if (int.TryParse(Request.QueryString["MaBH"], out maBH))
             {
-                TangLuotNghe(maBH);
-                LoadThongTinBaiHat(maBH);
+                TangLuotNgheVaHienThi(maBH);
             }
             else
             {
-                HienLoi("Đường dẫn bài hát không hợp lệ.");
+                Response.Redirect("~/Default.aspx");
             }
         }
     }
 
-    private void TangLuotNghe(int maBH)
+    private void TangLuotNgheVaHienThi(int maBH)
     {
+        string strConn = ConfigurationManager.ConnectionStrings["strVSound"].ConnectionString;
         using (SqlConnection conn = new SqlConnection(strConn))
         {
-            string sql = "UPDATE tblBaiHat SET LuotNghe = LuotNghe + 1 WHERE MaBH = @MaBH";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
-            {
-                cmd.Parameters.AddWithValue("@MaBH", maBH);
-                conn.Open();
-                cmd.ExecuteNonQuery();
-            }
-        }
-    }
+            conn.Open();
 
-    private void LoadThongTinBaiHat(int maBH)
-    {
-        using (SqlConnection conn = new SqlConnection(strConn))
-        {
-            string sql = @"SELECT b.TenBH, cs.TenCaSi, c.TenChuDe, b.DuongDanMP3, 
-                                  b.HinhAnh, b.LoiBaiHat, b.LuotNghe, b.NgayDang
+            SqlCommand cmdUp = new SqlCommand("UPDATE tblBaiHat SET LuotNghe = LuotNghe + 1 WHERE MaBH = @MaBH", conn);
+            cmdUp.Parameters.AddWithValue("@MaBH", maBH);
+            cmdUp.ExecuteNonQuery();
+
+            string sql = @"SELECT b.MaBH, b.TenBH, c.TenCS, d.TenCD, b.MaCD, b.HinhAnh, b.FileNhac, b.LoiBaiHat, b.LuotNghe
                            FROM tblBaiHat b
-                           INNER JOIN tblChuDe c ON b.MaChuDe = c.MaChuDe
-                           INNER JOIN tblCaSi cs ON b.MaCaSi = cs.MaCaSi
+                           INNER JOIN tblCaSi c ON b.MaCS = c.MaCS
+                           INNER JOIN tblChuDe d ON b.MaCD = d.MaCD
                            WHERE b.MaBH = @MaBH";
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            SqlCommand cmd = new SqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@MaBH", maBH);
+
+            string maCD = "";
+            using (SqlDataReader r = cmd.ExecuteReader())
             {
-                cmd.Parameters.AddWithValue("@MaBH", maBH);
-                conn.Open();
-                using (SqlDataReader dr = cmd.ExecuteReader())
+                if (r.Read())
                 {
-                    if (dr.Read())
-                    {
-                        pnlError.Visible = false;
-                        pnlPlayer.Visible = true;
-
-                        lblTenBH.Text = dr["TenBH"].ToString();
-                        lblCaSi.Text = dr["TenCaSi"].ToString();
-                        lblChuDe.Text = dr["TenChuDe"].ToString();
-                        lblLuotNghe.Text = dr["LuotNghe"].ToString();
-                        lblNgayDang.Text = Convert.ToDateTime(dr["NgayDang"]).ToString("dd/MM/yyyy");
-
-                        string loi = dr["LoiBaiHat"] != DBNull.Value ? dr["LoiBaiHat"].ToString() : "Chưa có lời bài hát.";
-                        lblLoiBaiHat.Text = loi.Replace("\n", "<br/>");
-
-                        imgBia.ImageUrl = dr["HinhAnh"] != DBNull.Value ? dr["HinhAnh"].ToString() : "";
-
-                        string linkMp3 = Server.HtmlEncode(dr["DuongDanMP3"].ToString());
-                        litAudioPlayer.Text = "<audio controls preload='metadata'><source src='" + linkMp3 + "' type='audio/mpeg'>Trình duyệt không hỗ trợ phát nhạc HTML5.</audio>";
-                    }
-                    else
-                    {
-                        HienLoi("Không tìm thấy bài hát yêu cầu.");
-                    }
+                    lblTenBH.Text = r["TenBH"].ToString();
+                    lblCaSi.Text = r["TenCS"].ToString();
+                    lblChuDe.Text = r["TenCD"].ToString();
+                    lblLuotNghe.Text = r["LuotNghe"].ToString();
+                    lblLoi.Text = r["LoiBaiHat"].ToString();
+                    imgBia.ImageUrl = "~/images/" + r["HinhAnh"].ToString();
+                    audioSource.Attributes["src"] = ResolveUrl("~/music/" + r["FileNhac"].ToString());
+                    maCD = r["MaCD"].ToString();
+                }
+                else
+                {
+                    Response.Redirect("~/Default.aspx");
                 }
             }
-        }
-    }
 
-    private void HienLoi(string thongBao)
-    {
-        pnlPlayer.Visible = false;
-        pnlError.Visible = true;
-        lblError.Text = thongBao;
+            string sqlGoiY = @"SELECT TOP 5 b.MaBH, b.TenBH, c.TenCS, b.HinhAnh, b.LuotNghe
+                               FROM tblBaiHat b
+                               INNER JOIN tblCaSi c ON b.MaCS = c.MaCS
+                               WHERE b.MaBH <> @MaBH
+                               ORDER BY CASE WHEN b.MaCD = @MaCD THEN 0 ELSE 1 END, b.LuotNghe DESC";
+            SqlDataAdapter da = new SqlDataAdapter(sqlGoiY, conn);
+            da.SelectCommand.Parameters.AddWithValue("@MaBH", maBH);
+            da.SelectCommand.Parameters.AddWithValue("@MaCD", maCD);
+            DataTable dt = new DataTable();
+            da.Fill(dt);
+            dlGoiY.DataSource = dt;
+            dlGoiY.DataBind();
+        }
     }
 }
