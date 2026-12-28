@@ -2,16 +2,16 @@
 <Advertisements>
   <Ad>
     <ImageUrl>~/images/ad1.png</ImageUrl>
-    <NavigateUrl>~/Default.aspx?MaCD=1</NavigateUrl>
-    <AlternateText>Tuyển Tập Nhạc Hot Việt 2026</AlternateText>
+    <NavigateUrl>~/Default.aspx?MaCD=NHV</NavigateUrl>
+    <AlternateText>V-Sound Music - Nhạc Hot Việt</AlternateText>
     <Impressions>50</Impressions>
     <Keyword>NhacHot</Keyword>
   </Ad>
   <Ad>
     <ImageUrl>~/images/ad2.png</ImageUrl>
-    <NavigateUrl>~/Default.aspx?MaCD=2</NavigateUrl>
-    <AlternateText>Giai Điệu Acoustic - Nhạc Việt Mới</AlternateText>
+    <NavigateUrl>~/Default.aspx?MaCD=NHAM</NavigateUrl>
+    <AlternateText>V-Sound Music - Nhạc Âu Mỹ</AlternateText>
     <Impressions>50</Impressions>
-    <Keyword>NhacMoi</Keyword>
+    <Keyword>NhacAuMy</Keyword>
   </Ad>
 </Advertisements>
