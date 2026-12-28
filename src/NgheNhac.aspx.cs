@@ -2,6 +2,8 @@ using System;
 using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
+using System.Text;
+using System.Web;
 
 public partial class NgheNhac : System.Web.UI.Page
 {
@@ -45,14 +47,41 @@ public partial class NgheNhac : System.Web.UI.Page
             {
                 if (r.Read())
                 {
-                    lblTenBH.Text = r["TenBH"].ToString();
-                    lblCaSi.Text = r["TenCS"].ToString();
-                    lblChuDe.Text = r["TenCD"].ToString();
-                    lblLuotNghe.Text = r["LuotNghe"].ToString();
-                    lblLoi.Text = r["LoiBaiHat"].ToString();
-                    imgBia.ImageUrl = "~/images/" + r["HinhAnh"].ToString();
-                    audioSource.Attributes["src"] = ResolveUrl("~/music/" + r["FileNhac"].ToString());
+                    string tenBH = r["TenBH"].ToString();
+                    string tenCS = r["TenCS"].ToString();
+                    string luotNghe = r["LuotNghe"].ToString();
+                    string hinhAnh = r["HinhAnh"].ToString();
+                    string fileNhac = r["FileNhac"].ToString();
+                    string loi = r["LoiBaiHat"].ToString();
                     maCD = r["MaCD"].ToString();
+
+                    lblTenBH.Text = tenBH;
+                    lblCaSi.Text = tenCS;
+                    lblChuDe.Text = r["TenCD"].ToString();
+                    lblLuotNghe.Text = luotNghe;
+                    imgBia.ImageUrl = "~/images/" + hinhAnh;
+
+                    // Đẩy dữ liệu xuống thanh Play dưới footer
+                    pt.InnerText = tenBH;
+                    pa.InnerText = tenCS + " - " + luotNghe + " lượt nghe";
+                    pi.Src = ResolveUrl("~/images/" + hinhAnh);
+                    au.Src = ResolveUrl("~/music/" + fileNhac);
+
+                    // Tách lời bài hát thành từng dòng để JavaScript tô sáng theo nhịp phát
+                    if (!string.IsNullOrWhiteSpace(loi))
+                    {
+                        string[] lines = loi.Replace("\r\n", "\n").Split('\n');
+                        StringBuilder sb = new StringBuilder();
+                        for (int i = 0; i < lines.Length; i++)
+                        {
+                            sb.AppendFormat("<div data-i=\"{0}\">{1}</div>", i, HttpUtility.HtmlEncode(lines[i]));
+                        }
+                        litLoi.Text = sb.ToString();
+                    }
+                    else
+                    {
+                        litLoi.Text = "<i>Chưa có lời bài hát.</i>";
+                    }
                 }
                 else
                 {
@@ -60,7 +89,19 @@ public partial class NgheNhac : System.Web.UI.Page
                 }
             }
 
-            string sqlGoiY = @"SELECT TOP 5 b.MaBH, b.TenBH, c.TenCS, b.HinhAnh, b.LuotNghe
+            // Gắn link bài Trước / bài Sau
+            SqlCommand cmdPrev = new SqlCommand("SELECT TOP 1 MaBH FROM tblBaiHat WHERE MaBH < @MaBH ORDER BY MaBH DESC", conn);
+            cmdPrev.Parameters.AddWithValue("@MaBH", maBH);
+            object prevObj = cmdPrev.ExecuteScalar();
+            lnkPrev.HRef = prevObj != null ? "NgheNhac.aspx?MaBH=" + prevObj.ToString() : "NgheNhac.aspx?MaBH=" + maBH;
+
+            SqlCommand cmdNext = new SqlCommand("SELECT TOP 1 MaBH FROM tblBaiHat WHERE MaBH > @MaBH ORDER BY MaBH ASC", conn);
+            cmdNext.Parameters.AddWithValue("@MaBH", maBH);
+            object nextObj = cmdNext.ExecuteScalar();
+            lnkNext.HRef = nextObj != null ? "NgheNhac.aspx?MaBH=" + nextObj.ToString() : "NgheNhac.aspx?MaBH=" + maBH;
+
+            // Gợi ý phát tiếp theo
+            string sqlGoiY = @"SELECT TOP 6 b.MaBH, b.TenBH, c.TenCS, b.HinhAnh, b.LuotNghe
                                FROM tblBaiHat b
                                INNER JOIN tblCaSi c ON b.MaCS = c.MaCS
                                WHERE b.MaBH <> @MaBH
