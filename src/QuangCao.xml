@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Advertisements>
   <Ad>
-    <ImageUrl>~/images/qc_nhachotviet.jpg</ImageUrl>
+    <ImageUrl>~/images/ad1.png</ImageUrl>
     <NavigateUrl>~/Default.aspx?MaCD=1</NavigateUrl>
     <AlternateText>Tuyển Tập Nhạc Hot Việt 2026</AlternateText>
     <Impressions>50</Impressions>
     <Keyword>NhacHot</Keyword>
   </Ad>
   <Ad>
-    <ImageUrl>~/images/qc_acoustic.jpg</ImageUrl>
+    <ImageUrl>~/images/ad2.png</ImageUrl>
     <NavigateUrl>~/Default.aspx?MaCD=2</NavigateUrl>
     <AlternateText>Giai Điệu Acoustic - Nhạc Việt Mới</AlternateText>
     <Impressions>50</Impressions>
