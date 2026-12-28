@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Advertisements>
+  <Ad>
+    <ImageUrl>~/images/album1.jpg</ImageUrl>
+    <NavigateUrl>~/Default.aspx?chude=NHV</NavigateUrl>
+    <AlternateText>Tuyển Tập Nhạc Hot Việt 2026</AlternateText>
+    <Impressions>50</Impressions>
+    <Keyword>NHV</Keyword>
+  </Ad>
+  <Ad>
+    <ImageUrl>~/images/album2.jpg</ImageUrl>
+    <NavigateUrl>~/Default.aspx?chude=NVM</NavigateUrl>
+    <AlternateText>Giai Điệu Acoustic - Nhạc Việt Mới</AlternateText>
+    <Impressions>50</Impressions>
+    <Keyword>NVM</Keyword>
+  </Ad>
+  <Ad>
+    <ImageUrl>~/images/uocgi.jpg</ImageUrl>
+    <NavigateUrl>~/Default.aspx?chude=NHAM</NavigateUrl>
+    <AlternateText>Khám Phá Nhạc Âu Mỹ</AlternateText>
+    <Impressions>40</Impressions>
+    <Keyword>NHAM</Keyword>
+  </Ad>
+  <Ad>
+    <ImageUrl>~/images/lactroi.jpg</ImageUrl>
+    <NavigateUrl>~/Default.aspx?chude=NHHQ</NavigateUrl>
+    <AlternateText>Bảng Xếp Hạng Nhạc Hàn Quốc</AlternateText>
+    <Impressions>40</Impressions>
+    <Keyword>NHHQ</Keyword>
+  </Ad>
+</Advertisements>
