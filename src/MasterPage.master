@@ -1,47 +1,160 @@
 <%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+
 <!DOCTYPE html>
-<html>
+<html xmlns="http://www.w3.org/1999/xhtml">
 <head runat="server">
-    <title>V-Sound - Website Nghe Nhạc Trực Tuyến</title>
+    <meta charset="utf-8" />
+    <title>V-Sound Music</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; }
-        .container { width: 1000px; margin: 0 auto; background: #fff; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        .sidebar { width: 210px; background-color: #f2f7fb; vertical-align: top; padding: 10px; }
-        .content { width: 580px; vertical-align: top; padding: 15px; }
-        .footer { background: #1e3a5f; color: #fff; text-align: center; padding: 10px; }
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #120f0c;
+            color: #ffffff;
+        }
+        /* Header */
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            background-color: #1a1510;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffffff;
+            text-decoration: none;
+        }
+        .logo span { color: #f5a642; }
+        .search-box {
+            display: flex;
+            gap: 8px;
+        }
+        .search-input {
+            width: 300px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            border: 1px solid #3d352e;
+            background-color: #1f1a14;
+            color: #fff;
+            outline: none;
+        }
+        .search-btn {
+            padding: 8px 18px;
+            border-radius: 10px;
+            border: none;
+            background-color: #f5a642;
+            color: #120f0c;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .student-info {
+            text-align: right;
+            font-size: 13px;
+            color: #d6cfc7;
+            line-height: 1.5;
+        }
+        .student-info a {
+            color: #f5a642;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        /* Marquee vàng cam */
+        .marquee-bar {
+            background-color: #f5a642;
+            color: #120f0c;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 6px 0;
+        }
+        /* Bố cục 3 cột */
+        .container {
+            display: flex;
+            max-width: 1280px;
+            margin: 20px auto;
+            padding: 0 16px;
+            gap: 20px;
+        }
+        .sidebar-left {
+            width: 200px;
+            flex-shrink: 0;
+        }
+        .sidebar-left a {
+            display: block;
+            padding: 10px 14px;
+            color: #e6dfd8;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 4px;
+        }
+        .sidebar-left a:hover {
+            background-color: #2b2218;
+            color: #f5a642;
+        }
+        .main-content {
+            flex: 1;
+        }
+        .sidebar-right {
+            width: 210px;
+            flex-shrink: 0;
+        }
+        .ad-box {
+            border: 2px solid #f5a642;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: #1a1510;
+            text-align: center;
+        }
+        .ad-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
     </style>
 </head>
 <body>
     <form id="form1" runat="server">
-        <table class="container" cellpadding="0" cellspacing="0">
-            <tr>
-                <td colspan="3" style="background:#1e3a5f; color:#fff; padding:20px; text-align:center;">
-                    <h1>V-SOUND — ENJOY MUSIC WITH ME!</h1>
-                    <marquee behavior="scroll" direction="left" onmouseover="this.stop()" onmouseout="this.start()">
-                        Chào mừng bạn đến với V-Sound! Cập nhật những ca khúc Hot nhất mỗi ngày.
-                    </marquee>
-                </td>
-            </tr>
-            <tr>
-                <td class="sidebar">
-                    <h3>Chủ đề nhạc</h3>
-                    <asp:Menu ID="Menu1" runat="server" DataSourceID="SiteMapDataSource1" StaticDisplayLevels="2" />
-                    <asp:SiteMapDataSource ID="SiteMapDataSource1" runat="server" ShowStartingNode="false" />
-                </td>
-                <td class="content">
-                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
-                </td>
-                <td class="sidebar">
-                    <h3>Quảng cáo</h3>
-                    <asp:AdRotator ID="AdRotator1" runat="server" AdvertisementFile="~/QuangCao.xml" Width="190px" />
-                </td>
-            </tr>
-            <tr>
-                <td colspan="3" class="footer">
-                    Copyright &copy; 2026 by Nguyễn Quang Vinh - Đề tài 12 (Chuyên đề ASP.NET - TVU)
-                </td>
-            </tr>
-        </table>
+        <!-- Header -->
+        <div class="header-top">
+            <a href="~/Default.aspx" runat="server" class="logo">♫ <span>V-Sound</span> Music</a>
+
+            <div class="search-box">
+                <asp:TextBox ID="txtTimNhanh" runat="server" CssClass="search-input" placeholder="Tìm bài hát, ca sĩ..."></asp:TextBox>
+                <asp:Button ID="btnTimNhanh" runat="server" Text="Tìm" CssClass="search-btn" PostBackUrl="~/TimKiem.aspx" />
+            </div>
+
+            <div class="student-info">
+                SV: Nguyễn Quang Vinh | MSSV: 170124942 | Lớp: DT24TTC8<br />
+                Xin chào, admin | <a href="~/Default.aspx" runat="server">Đăng xuất</a>
+            </div>
+        </div>
+
+        <!-- Dòng chữ chạy -->
+        <div class="marquee-bar">
+            <marquee scrollamount="5">
+                Sinh viên thực hiện: Nguyễn Quang Vinh - MSSV: 170124942 - Lớp DT24TTC8 - Giảng viên hướng dẫn: TS. Đoàn Phước Miền - Trường Đại học Trà Vinh ♫
+            </marquee>
+        </div>
+
+        <!-- Nội dung chính -->
+        <div class="container">
+            <div class="sidebar-left">
+                <asp:TreeView ID="tvMenu" runat="server" DataSourceID="SiteMapDataSource1" ShowLines="false"></asp:TreeView>
+                <asp:SiteMapDataSource ID="SiteMapDataSource1" runat="server" ShowStartingNode="false" />
+            </div>
+
+            <div class="main-content">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+
+            <div class="sidebar-right">
+                <div class="ad-box">
+                    <asp:AdRotator ID="AdRotator1" runat="server" AdvertisementFile="~/QuangCao.xml" Target="_blank" />
+                </div>
+            </div>
+        </div>
     </form>
 </body>
 </html>
