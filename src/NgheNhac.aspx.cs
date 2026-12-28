@@ -27,7 +27,7 @@ public partial class NgheNhac : System.Web.UI.Page
     {
         using (SqlConnection conn = new SqlConnection(strConn))
         {
-            string sql = "UPDATE BaiHat SET LuotNghe = LuotNghe + 1 WHERE MaBH = @MaBH";
+            string sql = "UPDATE tblBaiHat SET LuotNghe = LuotNghe + 1 WHERE MaBH = @MaBH";
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 cmd.Parameters.AddWithValue("@MaBH", maBH);
@@ -41,9 +41,11 @@ public partial class NgheNhac : System.Web.UI.Page
     {
         using (SqlConnection conn = new SqlConnection(strConn))
         {
-            string sql = @"SELECT b.TenBH, b.CaSi, c.TenCD, b.LinkMp3, b.AnhBia, b.LoiBaiHat, b.LuotNghe
-                           FROM BaiHat b
-                           INNER JOIN ChuDe c ON b.MaCD = c.MaCD
+            string sql = @"SELECT b.TenBH, cs.TenCaSi, c.TenChuDe, b.DuongDanMP3, 
+                                  b.HinhAnh, b.LoiBaiHat, b.LuotNghe, b.NgayDang
+                           FROM tblBaiHat b
+                           INNER JOIN tblChuDe c ON b.MaChuDe = c.MaChuDe
+                           INNER JOIN tblCaSi cs ON b.MaCaSi = cs.MaCaSi
                            WHERE b.MaBH = @MaBH";
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
@@ -57,14 +59,17 @@ public partial class NgheNhac : System.Web.UI.Page
                         pnlPlayer.Visible = true;
 
                         lblTenBH.Text = dr["TenBH"].ToString();
-                        lblCaSi.Text = dr["CaSi"].ToString();
-                        lblChuDe.Text = dr["TenCD"].ToString();
+                        lblCaSi.Text = dr["TenCaSi"].ToString();
+                        lblChuDe.Text = dr["TenChuDe"].ToString();
                         lblLuotNghe.Text = dr["LuotNghe"].ToString();
-                        lblNgayDang.Text = "Đang cập nhật";
-                        lblLoiBaiHat.Text = dr["LoiBaiHat"].ToString().Replace("\n", "<br/>");
-                        imgBia.ImageUrl = dr["AnhBia"].ToString();
+                        lblNgayDang.Text = Convert.ToDateTime(dr["NgayDang"]).ToString("dd/MM/yyyy");
 
-                        string linkMp3 = Server.HtmlEncode(dr["LinkMp3"].ToString());
+                        string loi = dr["LoiBaiHat"] != DBNull.Value ? dr["LoiBaiHat"].ToString() : "Chưa có lời bài hát.";
+                        lblLoiBaiHat.Text = loi.Replace("\n", "<br/>");
+
+                        imgBia.ImageUrl = dr["HinhAnh"] != DBNull.Value ? dr["HinhAnh"].ToString() : "";
+
+                        string linkMp3 = Server.HtmlEncode(dr["DuongDanMP3"].ToString());
                         litAudioPlayer.Text = "<audio controls preload='metadata'><source src='" + linkMp3 + "' type='audio/mpeg'>Trình duyệt của bạn không hỗ trợ phát nhạc HTML5.</audio>";
                     }
                     else
