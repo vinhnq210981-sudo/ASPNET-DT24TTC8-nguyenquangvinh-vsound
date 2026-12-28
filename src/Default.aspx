@@ -1,14 +1,27 @@
-<%@ Page Title="Trang chủ" Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="Default.aspx.cs" Inherits="_Default" %>
+<%@ Page Title="Trang chủ - V-Sound Music" Language="C#" MasterPageFile="~/MasterPage.master" AutoEventWireup="true" CodeFile="Default.aspx.cs" Inherits="_Default" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
-    <h2>Danh sách bài hát mới</h2>
-    <asp:DataList ID="dlBaiHat" runat="server" RepeatColumns="2" RepeatDirection="Horizontal" CellPadding="10">
+    <h2 style="margin-top:0;color:#f4ece4;">
+        <asp:Label ID="lblTieuDe" runat="server" Text="Bài hát mới nhất"></asp:Label>
+    </h2>
+
+    <div class="chips">
+        <a href="~/Default.aspx" runat="server">Tất cả</a>
+        <a href="~/Default.aspx?MaCD=NHV" runat="server">Nhạc Hot Việt</a>
+        <a href="~/Default.aspx?MaCD=NVM" runat="server">Nhạc Việt Mới</a>
+        <a href="~/Default.aspx?MaCD=NHAM" runat="server">Nhạc Âu Mỹ</a>
+        <a href="~/Default.aspx?MaCD=NHHQ" runat="server">Nhạc Hàn Quốc</a>
+    </div>
+
+    <asp:DataList ID="dlBaiHat" runat="server" RepeatColumns="4" RepeatDirection="Horizontal" CellPadding="6" Width="100%">
         <ItemTemplate>
-            <div style="border:1px solid #ddd; padding:10px; width:250px; border-radius:6px;">
-                <asp:Image ID="imgBH" runat="server" ImageUrl='<%# Eval("HinhAnh") %>' Width="230px" Height="140px" /><br />
-                <b><asp:HyperLink ID="hlTenBH" runat="server" Text='<%# Eval("TenBH") %>' 
-                    NavigateUrl='<%# "NgheNhac.aspx?mabh=" + Eval("MaBH") %>' /></b><br />
-                Ca sĩ: <asp:Label ID="lblCaSi" runat="server" Text='<%# Eval("TenCaSi") %>' /><br />
-                Lượt nghe: <asp:Label ID="lblLuot" runat="server" Text='<%# Eval("LuotNghe") %>' />
+            <div class="card">
+                <a href='<%# "NgheNhac.aspx?MaBH=" + Eval("MaBH") %>'>
+                    <img src='<%# ResolveUrl("~/images/" + Eval("HinhAnh")) %>' onerror="this.src='images/default.jpg'" alt='<%# Eval("TenBH") %>' />
+                </a>
+                <a class="tt" href='<%# "NgheNhac.aspx?MaBH=" + Eval("MaBH") %>'><%# Eval("TenBH") %></a>
+                <div class="ca"><%# Eval("TenCS") %></div>
+                <div class="ln">&#9835; <%# Eval("LuotNghe") %> lượt nghe</div>
             </div>
         </ItemTemplate>
     </asp:DataList>
