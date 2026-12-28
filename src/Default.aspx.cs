@@ -37,8 +37,8 @@ public partial class _Default : System.Web.UI.Page
 
             DataTable dt = new DataTable();
             da.Fill(dt);
-            dlBaiHat.DataSource = dt;
-            dlBaiHat.DataBind();
+            rptBaiHat.DataSource = dt;
+            rptBaiHat.DataBind();
 
             if (!string.IsNullOrEmpty(maCD) && dt.Rows.Count > 0)
             {
