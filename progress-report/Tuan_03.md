@@ -1,6 +1,6 @@
 # Báo cáo tiến độ Tuần 3 - Đồ án V-Sound Music
 
-- **Học phần:** Chuyên đề ASP.NET
+- **Học phần:** Chuyên đề ASP.NET (Mã học phần: 220064 )
 - **Tên đề tài:** Đề tài 12 - Xây dựng Website Nghe Nhạc Trực Tuyến (V-Sound Music)
 - **Sinh viên thực hiện:** Nguyễn Quang Vinh
 - **MSSV:** `170124942`
