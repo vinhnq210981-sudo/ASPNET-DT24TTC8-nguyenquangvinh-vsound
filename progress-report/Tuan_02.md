@@ -6,7 +6,7 @@
 - **Lớp:** `DT24TTC8`
 - **Giảng viên hướng dẫn:** TS. Đoàn Phước Miền
 - **Kho lưu trữ GitHub:** [ASPNET-DT24TTC8-nguyenquangvinh-vsound](https://github.com/vinhnq210981-sudo/ASPNET-DT24TTC8-nguyenquangvinh-vsound)
-**Thời gian báo cáo:** Tuần 2 (28/12/2026)
+- **Thời gian báo cáo:** Tuần 2 (28/12/2026)
 
 ## 1. Công việc đã hoàn thành trong tuần
 - Thiết lập cấu trúc thư mục mã nguồn `src/` và cấu hình chuỗi kết nối CSDL `strVSound` trong `Web.config`.
