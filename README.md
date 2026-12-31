@@ -1,4 +1,4 @@
-# ĐỒ ÁN MÔN HỌC: CHUYÊN ĐỀ ASP.NET
+# ĐỒ ÁN MÔN HỌC: CHUYÊN ĐỀ ASP.NET (MÃ HP: 220064)
 ## Đề tài 12: Xây dựng Website Nghe Nhạc Trực Tuyến (V-Sound)
 - **Xem nhanh giao diện Demo:** [Mở V-Sound Music Demo](https://vinhnq210981-sudo.github.io/ASPNET-DT24TTC8-nguyenquangvinh-vsound/demo/)
 
