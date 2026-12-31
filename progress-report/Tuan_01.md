@@ -1,4 +1,5 @@
 # BÁO CÁO TIẾN ĐỘ ĐỒ ÁN — TUẦN 1
+**Học phần:** Chuyên đề ASP.NET (Mã học phần: 220064 )
 **Đề tài 12:** Xây dựng website nghe nhạc trực tuyến (V-Sound)  
 **Sinh viên thực hiện:** Nguyễn Quang Vinh  
 **Lớp:**   DT24TTC8 | **MSSV:** 170124942 | **SDT:** 0932793078
