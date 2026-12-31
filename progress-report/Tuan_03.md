@@ -1,31 +1,69 @@
-# BÁO CÁO TIẾN ĐỘ TUẦN 03
+# Báo cáo tiến độ Tuần 3 - Đồ án V-Sound Music
 
-- **Đề tài 12:** Xây dựng Website Nghe Nhạc Trực Tuyến (V-Sound Music)
-- **Học phần:** Chuyên đề ASP.NET (Mã học phần: `220064`)
+- **Học phần:** Chuyên đề ASP.NET
+- **Tên đề tài:** Đề tài 12 - Xây dựng Website Nghe Nhạc Trực Tuyến (V-Sound Music)
 - **Sinh viên thực hiện:** Nguyễn Quang Vinh
 - **MSSV:** `170124942`
 - **Lớp:** `DT24TTC8`
 - **Giảng viên hướng dẫn:** TS. Đoàn Phước Miền
-- **Thời gian báo cáo:** Tuần 03 — Cập nhật lần 2 (28/12/2026) *(Lộ trình tuần 3: 23/12/2026 – 09/01/2027)*
+- **Kho lưu trữ GitHub:** [ASPNET-DT24TTC8-nguyenquangvinh-vsound](https://github.com/vinhnq210981-sudo/ASPNET-DT24TTC8-nguyenquangvinh-vsound)
+- **Trạng thái:** Đã hoàn thành 100% mục tiêu Tuần 3
 
 ---
 
-## 1. Công việc đã hoàn thành (Tính đến Đợt 2)
-1. **Xây dựng giao diện và xử lý nghe nhạc (`NgheNhac.aspx` & `NgheNhac.aspx.cs`):**
-   - Đã hoàn thiện giao diện `src/NgheNhac.aspx` hiển thị ảnh bìa, tên bài hát, ca sĩ, chủ đề, lượt nghe, ngày đăng, khung phát nhạc HTML5 Audio và khu vực lời bài hát.
-   - Đẩy và hoàn thiện file code-behind `src/NgheNhac.aspx.cs` (truy vấn thông tin bài hát theo `MaBH` và tự động tăng lượt nghe bằng tham số SQL an toàn).
-2. **Triển khai bản Demo trực tuyến (GitHub Pages):**
-   - Đưa bản trình diễn giao diện tĩnh (HTML/CSS/JS) vào thư mục `demo/` (`index.html`, `images/`, `music/`).
-   - Kích hoạt thành công **GitHub Pages** tại địa chỉ: `https://vinhnq210981-sudo.github.io/ASPNET-DT24TTC8-nguyenquangvinh-vsound/demo/` và gắn đường dẫn xem nhanh vào `README.md`.
-3. **Cài đặt môi trường & khởi tạo cơ sở dữ liệu:**
-   - Hoàn tất cài đặt **Visual Studio Community 2026** (18.13.2), **Microsoft SQL Server 2019 (64-bit)** và **SQL Server Management Studio 22 (SSMS 22)**.
-   - Kết nối thành công SSMS 22 vào `.\SQLEXPRESS` (*Windows Authentication*), tạo cơ sở dữ liệu `VSoundDB` và thực thi kịch bản `setup/vsound_db.sql`.
+## 1. Mục tiêu Tuần 3
+- Hoàn thiện chức năng **Tìm kiếm bài hát** kết hợp lọc theo chủ đề và kết nối thanh tìm kiếm nhanh trên thanh Header.
+- Xây dựng trang **Giới thiệu** đồ án trình bày đầy đủ thông tin sinh viên, giảng viên hướng dẫn, kiến trúc hệ thống và các chức năng chính.
+- Đồng bộ lại điều hướng `Web.sitemap` và kiểm thử toàn bộ liên kết giữa các trang đã triển khai.
 
-## 2. Kế hoạch tiếp theo — Đợt 3/3 (Từ nay đến 09/01/2027)
-- Đẩy cặp file tìm kiếm **`src/TimKiem.aspx`** và **`src/TimKiem.aspx.cs`** (tìm kiếm tương đối theo tên bài hát / tên ca sĩ).
-- Mở thư mục `src/` bằng **Visual Studio Community 2026**, kiểm tra chuỗi kết nối trong `Web.config` và chạy kiểm thử thực tế các trang (`Default.aspx`, `NgheNhac.aspx`, `TimKiem.aspx`) trên `localhost`.
-- Chốt hoàn toàn báo cáo Tuần 03 vào ngày **09/01/2027** để chuyển sang Tuần 04 (Đăng nhập & Quản trị bài hát).
+---
 
-## 3. Khó khăn và giải pháp
-- **Vấn đề:** Giúp giảng viên xem nhanh giao diện website ngay trên trình duyệt mà không cần cài đặt máy chủ cục bộ.
-- **Giải pháp:** Tách riêng thư mục `demo/` chạy HTML/CSS/JS tĩnh trên GitHub Pages, trong khi toàn bộ mã nguồn ASP.NET Web Forms và SQL Server chính thức vẫn đặt đầy đủ tại thư mục `src/` và `setup/`.
+## 2. Công việc đã hoàn thành
+
+### 2.1. Xây dựng trang Tìm kiếm (`src/TimKiem.aspx` & `src/TimKiem.aspx.cs`)
+- Thiết kế giao diện đồng bộ nền tối `#16110f` tông vàng cam `#f2a33a`, hiển thị kết quả bằng lưới **CSS Grid 4 cột** (`Repeater`).
+- Tìm kiếm theo **tên bài hát** hoặc **tên ca sĩ** sử dụng truy vấn SQL có tham số (`@TuKhoa`, `@MaCD`) chống SQL Injection.
+- Hỗ trợ lọc theo 4 chủ đề chuẩn (`NHV`, `NVM`, `NHAM`, `NHHQ`) với `AutoPostBack="true"` trên `DropDownList`.
+- Bổ sung nút **Đặt lại**, hỗ trợ nhấn phím **`Enter`** để tìm nhanh (`DefaultButton="btnTim"`) và hiển thị thông báo thân thiện khi không tìm thấy kết quả.
+
+### 2.2. Kết nối thanh Tìm kiếm nhanh trên `src/MasterPage.master.cs`
+- Hoàn thiện sự kiện `btnTimNhanh_Click` chuyển hướng trực tiếp từ mọi trang về `~/TimKiem.aspx?q=...` (có mã hóa URL bằng `Server.UrlEncode`).
+- Giữ ổn định trạng thái đăng nhập/đăng xuất qua `Session["TenDN"]` và `Session["HoTen"]`.
+
+### 2.3. Xây dựng trang Giới thiệu (`src/GioiThieu.aspx`)
+- Trình bày thông tin đề tài, thông tin sinh viên (**Nguyễn Quang Vinh - 170124942 - DT24TTC8**), GVHD (**TS. Đoàn Phước Miền**).
+- Liệt kê công nghệ sử dụng (ASP.NET Web Forms, SQL Server `VSoundDB`, HTML5 Audio, CSS Grid/Flexbox, SiteMap & TreeView, AdRotator).
+- Tổng hợp các chức năng cốt lõi đã và đang triển khai.
+
+### 2.4. Đồng bộ điều hướng `src/Web.sitemap`
+- Cập nhật đầy đủ các nút menu: **Trang chủ**, **Nhạc Hot Việt**, **Nhạc Việt Mới**, **Nhạc Âu Mỹ**, **Nhạc Hàn Quốc**, **Tìm kiếm**, **Giới thiệu**, **Đăng nhập / Quản trị**.
+- Đảm bảo không còn lỗi liên kết 404 khi thao tác trên menu bên trái (`TreeView`).
+
+---
+
+## 3. Danh sách file cập nhật trong Tuần 3
+| STT | Đường dẫn file | Mô tả thay đổi |
+| :---: | :--- | :--- |
+| 1 | `src/TimKiem.aspx` | Tạo mới giao diện tìm kiếm bài hát, lọc chủ đề, lưới 4 cột CSS Grid |
+| 2 | `src/TimKiem.aspx.cs` | Tạo mới code-behind xử lý tìm kiếm `LIKE`, lọc chủ đề, đặt lại bộ lọc |
+| 3 | `src/GioiThieu.aspx` | Tạo mới trang giới thiệu đồ án, công nghệ và chức năng |
+| 4 | `src/MasterPage.master.cs` | Cập nhật chuyển hướng tìm nhanh trên Header sang `TimKiem.aspx?q=...` |
+| 5 | `src/Web.sitemap` | Đồng bộ đầy đủ các mục điều hướng, loại bỏ lỗi 404 |
+| 6 | `progress-report/Tuan_03.md` | Cập nhật báo cáo tiến độ Tuần 3 |
+
+---
+
+## 4. Kết quả kiểm thử (Test Cases)
+- [x] Gõ từ khóa ở thanh Header từ `Default.aspx` / `NgheNhac.aspx` → chuyển đúng sang `TimKiem.aspx?q=...` và hiển thị kết quả khớp.
+- [x] Lọc theo từng chủ đề (`NHV`, `NVM`, `NHAM`, `NHHQ`) trên `TimKiem.aspx` → danh sách tự động cập nhật.
+- [x] Bấm nút **Đặt lại** → xóa từ khóa, đưa chủ đề về `-- Tất cả chủ đề --` và hiển thị lại đủ 12 bài hát.
+- [x] Nhập từ khóa không tồn tại → hiển thị khung thông báo rỗng đúng giao diện, không phát sinh lỗi hệ thống.
+- [x] Bấm vào bài hát bất kỳ từ trang kết quả tìm kiếm → mở đúng `NgheNhac.aspx?MaBH=...`, thanh Play dưới footer hoạt động bình thường.
+- [x] Truy cập trang **Giới thiệu** từ menu trái → hiển thị đúng tiếng Việt UTF-8, bố cục cân đối trên nền tối.
+
+---
+
+## 5. Kế hoạch Tuần 4
+- Xây dựng trang **Quản trị bài hát** (`src/Admin.aspx` & `src/Admin.aspx.cs`).
+- Phân quyền truy cập bằng `Session` (chỉ tài khoản `admin` mới vào được trang Quản trị).
+- Cài đặt đầy đủ chức năng **Thêm / Sửa / Xóa** bài hát, hiển thị danh sách dạng `GridView` và hỗ trợ upload file nhạc `.mp3`.
