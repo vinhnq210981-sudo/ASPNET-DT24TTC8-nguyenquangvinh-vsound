@@ -3,6 +3,8 @@
 **Đề tài 12:** Xây dựng website nghe nhạc trực tuyến (V-Sound)  
 **Sinh viên thực hiện:** Nguyễn Quang Vinh  
 **Lớp:**   DT24TTC8 | **MSSV:** 170124942 | **SDT:** 0932793078
+**Giảng viên hướng dẫn:** TS. Đoàn Phước Miền
+**Kho lưu trữ GitHub:** [ASPNET-DT24TTC8-nguyenquangvinh-vsound](https://github.com/vinhnq210981-sudo/ASPNET-DT24TTC8-nguyenquangvinh-vsound)
 
 ## 1. Công việc đã hoàn thành trong tuần
 - Đăng ký đề tài số 12: Xây dựng website nghe nhạc trực tuyến.
