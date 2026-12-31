@@ -7,7 +7,7 @@
         <h3 style="margin-top:0;color:#f2a33a;">1. Thông tin chung</h3>
         <ul style="line-height:1.9;color:#f4ece4;margin:0;padding-left:20px;">
             <li><b>Tên đề tài:</b> Đề tài 12 - Xây dựng Website Nghe Nhạc Trực Tuyến (V-Sound Music)</li>
-            <li><b>Học phần:</b> Chuyên đề ASP.NET</li>
+            <li><b>Học phần:</b> Chuyên đề ASP.NET &nbsp;|&nbsp; <b>Mã học phần:</b> 220064</li>
             <li><b>Sinh viên thực hiện:</b> Nguyễn Quang Vinh</li>
             <li><b>MSSV:</b> 170124942 &nbsp;|&nbsp; <b>Lớp:</b> DT24TTC8</li>
             <li><b>Giảng viên hướng dẫn:</b> TS. Đoàn Phước Miền</li>
